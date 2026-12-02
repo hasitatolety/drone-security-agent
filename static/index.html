@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkyGuard · Drone Security Analyst</title>
+<style>
+:root{--bg:#070b14;--panel:#0f1626;--panel2:#141d33;--line:#1f2b47;--tx:#e8eefc;--mut:#8394b8;--blue:#4c8dff;--green:#2ee59d;--c:#ff3b4d;--h:#ff9f1a;--m:#f5d90a;--l:#4c8dff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#12234d55,transparent),var(--bg);color:var(--tx);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+header{display:flex;align-items:center;gap:18px;padding:14px 26px;border-bottom:1px solid var(--line);background:#0a1020cc;backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+.logo{font-weight:800;font-size:18px;letter-spacing:.3px}.logo span{color:var(--blue)}.sp{flex:1}
+.pill{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:12px;color:var(--mut)}.pill b{color:var(--tx)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:p 2s infinite}.dot.off{background:var(--h);box-shadow:0 0 10px var(--h)}@keyframes p{50%{opacity:.35}}
+.bat{width:34px;height:12px;border:1.5px solid var(--mut);border-radius:3px;padding:1px}.bat i{display:block;height:100%;background:var(--green);border-radius:1px}
+.clock{font:600 20px ui-monospace,Menlo,monospace;color:var(--green)}
+.sum{margin:18px 26px 0;padding:12px 16px;background:linear-gradient(90deg,#1a3a8a55,#0f162600);border:1px solid var(--line);border-radius:12px;color:#c9d6f5}.sum b{color:var(--blue)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:18px 26px 40px}@media(max-width:1100px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px}.card h3{margin:0;padding:14px 16px 0;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+.viewer{position:relative;aspect-ratio:16/9;background:#000;border-radius:16px 16px 0 0;overflow:hidden}.viewer img{width:100%;height:100%;object-fit:cover;display:block}
+.viewer.alert{box-shadow:inset 0 0 0 3px var(--c),0 0 40px #ff3b4d55;animation:al 1.2s infinite}@keyframes al{50%{box-shadow:inset 0 0 0 3px #ff3b4d66,0 0 10px #ff3b4d22}}
+.ph{display:grid;place-items:center;height:100%;color:var(--mut)}
+.ov{position:absolute;left:0;right:0;padding:12px 16px;display:flex;gap:8px;align-items:center;font:600 12px ui-monospace,Menlo,monospace;text-shadow:0 1px 3px #000}
+.ov.t{top:0;background:linear-gradient(#000a,transparent)}.ov.b{bottom:0;background:linear-gradient(transparent,#000c);flex-wrap:wrap}
+.rec{color:#ff4d4d;animation:p 1s infinite}.chip{background:#000a;border:1px solid #ffffff33;padding:4px 10px;border-radius:8px;font-weight:600}.chip.d{border-color:#4c8dff;color:#9cc2ff}.chip.a{border-color:var(--c);color:#ff8a95;background:#ff3b4d33}
+.ctrl{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}
+button{font:inherit;color:var(--tx);background:var(--panel2);border:1px solid var(--line);padding:7px 14px;border-radius:10px;cursor:pointer;transition:.15s}button:hover{background:#1c2a4d;border-color:var(--blue)}button.pri{background:var(--blue);border-color:var(--blue);font-weight:600}
+.desc{flex:1;color:#c9d6f5;font-size:13px}.tl{display:flex;gap:3px;padding:0 16px 16px}.tl i{flex:1;height:26px;border-radius:5px;background:#243455;cursor:pointer;position:relative;transition:.15s}.tl i:hover{transform:scaleY(1.25)}
+.tl i.on{outline:2px solid #fff;outline-offset:1px}.tl i.CRITICAL{background:var(--c)}.tl i.HIGH{background:var(--h)}.tl i.MEDIUM{background:var(--m)}.tl i.LOW,.tl i.INFO{background:var(--l)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{padding:14px 16px}.stat b{display:block;font-size:26px}.stat span{color:var(--mut);font-size:12px}
+.fl{display:flex;gap:8px;padding:12px 16px 0;flex-wrap:wrap}.fl button.on{background:var(--blue);border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;padding:14px 16px 16px}
+.th{border-radius:12px;overflow:hidden;background:var(--panel2);border:2px solid transparent;cursor:pointer;transition:.15s}.th:hover{transform:translateY(-3px);border-color:#2c3f6b}.th.on{border-color:#fff}.th.hl{border-color:var(--green);box-shadow:0 0 18px #2ee59d55}
+.th .im{aspect-ratio:16/9;background:#000;position:relative}.th img{width:100%;height:100%;object-fit:cover;display:block}.th .tm{position:absolute;top:6px;left:6px;background:#000b;padding:2px 7px;border-radius:6px;font:600 11px ui-monospace,monospace}
+.th .bd{padding:8px 10px;font-size:12px;color:var(--mut)}.th .bd b{color:var(--tx);display:block;font-size:12px}.sv{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%}
+aside{display:flex;flex-direction:column;gap:18px}.feed{max-height:290px;overflow:auto;padding:10px 12px 12px}
+.al-i{display:flex;gap:10px;padding:10px;margin-top:8px;background:var(--panel2);border-radius:10px;border-left:4px solid var(--l);cursor:pointer;transition:.2s}.al-i.future{opacity:.35}.al-i:hover{background:#1c2a4d}
+.al-i.CRITICAL{border-color:var(--c)}.al-i.HIGH{border-color:var(--h)}.al-i.MEDIUM{border-color:var(--m)}.al-i small{color:var(--mut);display:block}.sev{font-size:10px;font-weight:800;letter-spacing:1px}
+.CRITICAL .sev{color:var(--c)}.sv.CRITICAL{background:var(--c)}.HIGH .sev{color:var(--h)}.sv.HIGH{background:var(--h)}.MEDIUM .sev{color:var(--m)}.sv.MEDIUM{background:var(--m)}.LOW .sev,.INFO .sev{color:var(--l)}.sv.LOW,.sv.INFO{background:var(--l)}
+.chat{display:flex;flex-direction:column;height:520px}.log{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.u{align-self:flex-end;background:var(--blue);padding:8px 13px;border-radius:14px 14px 3px 14px;max-width:85%}.a{align-self:flex-start;background:var(--panel2);padding:9px 13px;border-radius:14px 14px 14px 3px;max-width:95%}
+.a .md{display:inline-block;font-size:10px;background:#2ee59d22;color:var(--green);padding:1px 7px;border-radius:99px;margin-bottom:4px}.a .md.r{background:#ff9f1a22;color:var(--h)}
+.ths{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px;margin-top:8px}.ths div{border-radius:8px;overflow:hidden;cursor:pointer;background:#000;position:relative}.ths img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}.ths small{position:absolute;bottom:2px;left:4px;font:600 10px ui-monospace,monospace;text-shadow:0 1px 2px #000}
+.sg{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 8px}.sg button{font-size:12px;padding:5px 11px;border-radius:99px;color:var(--mut)}
+.in{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}.in input{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--tx);padding:10px 14px;border-radius:12px;font:inherit;outline:none}.in input:focus{border-color:var(--blue)}
+.dots span{display:inline-block;width:6px;height:6px;margin:0 2px;background:var(--mut);border-radius:50%;animation:p 1s infinite}
+.toast{position:fixed;right:24px;top:80px;z-index:50;background:#2a0d14;border:1px solid var(--c);border-left:5px solid var(--c);padding:12px 18px;border-radius:12px;box-shadow:0 10px 40px #000a;animation:in .3s;max-width:360px}@keyframes in{from{transform:translateX(40px);opacity:0}}
+</style>
+<header><div class="logo">🛰 Sky<span>Guard</span></div><div class="pill"><span class="dot" id="dot"></span><span id="drone">Drone <b>Docked</b></span></div>
+<div class="sp"></div><div class="pill" id="ai"></div><div class="pill">Battery <div class="bat"><i id="bat" style="width:90%"></i></div><b id="bt">--</b></div><div class="clock" id="clk">--:--</div></header>
+<div class="sum" id="sum"></div>
+<main><section>
+ <div class="card"><div class="viewer" id="vw"></div>
+  <div class="ctrl"><button onclick="step(-1)">⏮</button><button class="pri" id="pl" onclick="play()">▶ Replay</button><button onclick="step(1)">⏭</button><div class="desc" id="ds"></div></div>
+  <div class="tl" id="tl"></div></div>
+ <div class="stats" id="st"></div>
+ <div class="card"><h3>Frame index</h3><div class="fl" id="fl"></div><div class="grid" id="gr"></div></div>
+</section>
+<aside><div class="card"><h3>Security alerts</h3><div class="feed" id="fd"></div></div>
+ <div class="card chat"><h3>Ask the analyst <span id="mode" style="float:right;text-transform:none;letter-spacing:0"></span></h3><div class="log" id="log"><div class="a">Hi! Ask me anything about today's patrol — I'll show the matching frames.</div></div>
+  <div class="sg" id="sg"></div><div class="in"><input id="q" placeholder="e.g. Did anyone suspicious come at night?" onkeydown="if(event.key=='Enter')ask()"><button class="pri" onclick="ask()">Ask</button></div></div></aside></main>
+<script>
+const $=s=>document.querySelector(s),RANK={INFO:0,LOW:1,MEDIUM:2,HIGH:3,CRITICAL:4},esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let S,cur=0,timer=null,filt='all',hl=[];
+const sevOf=f=>f.alerts.reduce((m,a)=>RANK[a.sev]>(RANK[m]??-1)?a.sev:m,'');
+const img=f=>f.img?`<img src="/img/${f.id}" alt="">`:`<div class="ph">No image</div>`;
+async function init(){S=await(await fetch('/api/state')).json();
+ $('#ai').innerHTML=S.ai?'<span class="dot"></span>AI: <b>Gemini vision</b>':'<span class="dot off"></span>AI: <b>offline rules</b>';
+ $('#mode').textContent=S.ai?'● Gemini':'○ rule-based';$('#sum').innerHTML='<b>AI summary:</b> '+esc(S.summary);
+ const all=S.frames.flatMap(f=>f.alerts),objs=[...new Set(S.frames.flatMap(f=>f.dets.map(d=>d.obj)))];
+ $('#st').innerHTML=[[S.frames.length,'Frames analysed'],[S.frames.flatMap(f=>f.dets).length,'Objects detected'],[all.length,'Alerts raised'],[all.filter(a=>RANK[a.sev]>=3).length,'High / critical']].map(x=>`<div class="card stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('#fl').innerHTML=['all',...objs].map(o=>`<button class="${o==filt?'on':''}" onclick="filt='${o}';grid();fl()">${o}</button>`).join('');
+ $('#tl').innerHTML=S.frames.map((f,i)=>`<i class="${sevOf(f)}" title="${f.ts} ${esc(f.location)}" onclick="sel(${i})"></i>`).join('');
+ $('#sg').innerHTML=['show all truck events','any suspicious activity at night?','what objects were seen?','how many alerts?'].map(q=>`<button onclick="$('#q').value='${q}';ask()">${q}</button>`).join('');
+ feed();grid();sel(0)}
+function fl(){document.querySelectorAll('#fl button').forEach(b=>b.classList.toggle('on',b.textContent==filt))}
+function sel(i,keep){cur=(i+S.frames.length)%S.frames.length;const f=S.frames[cur],t=sevOf(f),h=+f.ts.slice(0,2),night=h>=22||h<5;
+ $('#vw').className='viewer'+(RANK[t]>=3?' alert':'');
+ $('#vw').innerHTML=img(f)+`<div class="ov t"><span class="rec">● REC</span> CAM-01 · ${esc(f.location.toUpperCase())}<span class="sp"></span>${night?'🌙':'☀️'} ${f.ts}</div><div class="ov b"><span class="chip">ALT ${f.alt}m</span><span class="chip">BAT ${f.bat}%</span>${f.dets.map(d=>`<span class="chip d">${esc(d.label)} · ${d.act}</span>`).join('')}${f.alerts.map(a=>`<span class="chip a">⚠ ${a.sev}: ${esc(a.rule.replace('_',' '))}</span>`).join('')}</div>`;
+ $('#ds').innerHTML=`<b>Frame ${f.id}</b> — ${esc(f.desc)}`;$('#clk').textContent=f.ts;$('#bt').textContent=f.bat+'%';$('#bat').style.width=f.bat+'%';$('#bat').style.background=f.bat<20?'var(--c)':'var(--green)';
+ $('#drone').innerHTML='Drone <b>'+(timer?'Patrolling':'Docked')+'</b>';
+ document.querySelectorAll('#tl i').forEach((e,j)=>e.classList.toggle('on',j==cur));document.querySelectorAll('.th').forEach((e,j)=>e.classList.toggle('on',+e.dataset.i==cur));feed();
+ if(keep&&f.alerts.length&&RANK[t]>=2){const d=document.createElement('div');d.className='toast';d.innerHTML=`<b>⚠ ${f.alerts[0].sev}</b><br>${esc(f.alerts[0].msg)}`;document.body.append(d);setTimeout(()=>d.remove(),3500)}}
+function step(d){stop();sel(cur+d)}
+function stop(){clearInterval(timer);timer=null;$('#pl').textContent='▶ Replay'}
+function play(){if(timer)return stop();$('#pl').textContent='⏸ Pause';if(cur>=S.frames.length-1)sel(0);timer=setInterval(()=>{if(cur>=S.frames.length-1)return stop();sel(cur+1,true)},1800)}
+function feed(){const A=S.frames.flatMap((f,i)=>f.alerts.map(a=>({...a,f,i})));$('#fd').innerHTML=A.length?A.map(a=>`<div class="al-i ${a.sev} ${a.i>cur?'future':''}" onclick="sel(${a.i})"><div><span class="sev">${a.sev}</span><div>${esc(a.msg)}</div><small>Frame ${a.f.id} · ${esc(a.f.location)}</small></div></div>`).join(''):'<div style="padding:12px;color:var(--mut)">No alerts</div>'}
+function grid(){$('#gr').innerHTML=S.frames.map((f,i)=>({f,i})).filter(x=>filt=='all'||x.f.dets.some(d=>d.obj==filt)).map(({f,i})=>`<div class="th ${hl.includes(f.id)?'hl':''}" data-i="${i}" onclick="stop();sel(${i});scrollTo({top:0,behavior:'smooth'})"><div class="im">${img(f)}<span class="tm">${f.ts}</span>${sevOf(f)?`<span class="sv ${sevOf(f)}"></span>`:''}</div><div class="bd"><b>${esc(f.location)}</b>${f.dets.map(d=>esc(d.label)).join(', ')||'No detections'}</div></div>`).join('')}
+async function ask(){const i=$('#q'),q=i.value.trim();if(!q)return;i.value='';const L=$('#log');L.insertAdjacentHTML('beforeend',`<div class="u">${esc(q)}</div><div class="a" id="tp"><span class="dots"><span></span><span style="animation-delay:.2s"></span><span style="animation-delay:.4s"></span></span></div>`);L.scrollTop=1e9;
+ try{const r=await(await fetch('/ask?q='+encodeURIComponent(q))).json();hl=r.ids;grid();
+  const th=r.ids.map(id=>{const k=S.frames.findIndex(f=>f.id==id),f=S.frames[k];return f?`<div onclick="stop();sel(${k});scrollTo({top:0,behavior:'smooth'})">${img(f)}<small>${f.ts}</small></div>`:''}).join('');
+  $('#tp').outerHTML=`<div class="a"><span class="md ${r.mode=='gemini'?'':'r'}">${r.mode=='gemini'?'Gemini AI':'rule-based'}</span><br>${esc(r.answer).split('\n').join('<br>')}${th?`<div class="ths">${th}</div>`:''}${r.note?`<br><small style="color:var(--h)">AI unavailable: ${esc(r.note)}</small>`:''}</div>`}
+ catch(e){$('#tp').outerHTML='<div class="a">Server not reachable — run <code>python3 server.py</code></div>'}L.scrollTop=1e9}
+init().catch(e=>{document.body.insertAdjacentHTML('afterbegin','<div class=toast style=position:static;margin:20px>Dashboard failed to load: '+esc(e.message)+'. Is server.py running?</div>')});
+</script></html>

@@ -1,0 +1,4 @@
+.env
+captions.json
+__pycache__/
+venv/
